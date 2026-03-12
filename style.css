@@ -61,6 +61,62 @@ body {
     border-radius: 2px;
 }
 
+/* Intro Screen */
+.intro-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+}
+
+.intro-screen.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.intro-text {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--white);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.intro-word {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.5s ease forwards 0.5s;
+    color: var(--accent-color);
+    font-size: 2rem;
+}
+
+.intro-name {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.5s ease forwards 1s;
+    background: linear-gradient(to right, #ffffff, #a5f3fc);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 4rem;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 /* Background Animation */
 .bg-animation {
     position: fixed;
@@ -232,6 +288,7 @@ nav {
     font-weight: 800;
     margin-bottom: 20px;
     background: linear-gradient(to right, #ffffff, #a5f3fc);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     text-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
@@ -368,6 +425,7 @@ nav {
 .skill-card i {
     font-size: 3.5rem;
     background: linear-gradient(to bottom, var(--accent-color), var(--secondary-accent));
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     margin-bottom: 25px;

@@ -1,5 +1,19 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+    // Intro Screen Logic
+    const introScreen = document.getElementById('intro-screen');
+    if (introScreen) {
+        // Tắt intro sau 3 giây (1.5s cho animation + 1.5s delay)
+        setTimeout(() => {
+            introScreen.classList.add('fade-out');
+            
+            // Xóa element khỏi DOM sau khi animation CSS fade-out hoàn tất (0.8s)
+            setTimeout(() => {
+                introScreen.style.display = 'none';
+            }, 800);
+        }, 3000);
+    }
+
     // Smooth scrolling
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
